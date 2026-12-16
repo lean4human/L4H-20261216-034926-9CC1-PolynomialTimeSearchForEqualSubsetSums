@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c8fa17d80a885008258e199bca28ba790024040b6562a20c26c78f31a7203131",
-      "source": {
-        "revision": "062b94fa2e9d73c3a76c349cdf246ea2aa333bca",
-        "path": "README.md",
-        "sha256": "abe07c7b88c8b0435b965ab05d213a9dbdf9be9c5a95b67e1dfba034a5604a41",
-        "authors": [
-          "Emo Welzl"
-        ],
-        "locator": "Open Problem Garden, node 163, Problem, polynomial time search",
-        "prior_credit": "Emo Welzl suggested the Equal Sums problem. Christos H. Papadimitriou published it for positive integers on page 529 of his 1994 paper and credited Welzl on page 531. Open Problem Garden uses natural numbers. An entry of zero gives an immediate pair."
-      },
       "reading": {
         "en": {
           "statement": "Is there a deterministic polynomial time algorithm that, for every list of $n$ natural numbers with $\\sum_{i=1}^n a_i<2^n-1$, outputs two different subsets $I,J\\subseteq\\{1,\\ldots,n\\}$ such that $\\sum_{i\\in I}a_i=\\sum_{j\\in J}a_j$?",
@@ -35,7 +23,43 @@
           "title": "总和受限时能否在多项式时间内找到两个等和子集",
           "value": "能否把计数给出的存在性保证变成高效找出两个下标集的算法？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "There are no promised inputs of length zero. A zero entry allows the empty set and a singleton. With all entries positive, subtracting the intersection from both sets preserves equality and leaves two nonempty sets.",
+        "correspondence": {
+          "conclusion": "One deterministic polynomial time machine must output two distinct masks with equal selected sums for every promised input.",
+          "correspondence": "Reading the input and reversing binary digits is polynomial time in either direction. The delimiters determine the length. Output symbols are Boolean pairs, so projection recovers both sets without any additional search. The finite program can push only finitely many symbol values determined by its finitely many states.",
+          "definitions": "Each number is written least significant bit first, followed by a delimiter. Zero has an empty digit list and its own delimiter. A pair of length n characteristic vectors is zipped into one word.",
+          "hypotheses": "Adding one to the total before comparing avoids subtraction on natural numbers. Duplicate entries have independent mask bits.",
+          "reviewer": "site-review-9rzwr-Th45PlKmCuf3QZ-iITG3PLK4kATVmiQhJ8R5Q",
+          "scope": "The promise is efficiently testable by addition and a binary shift. A machine defined only on promised inputs can be extended by returning the empty word on other inputs.",
+          "source_statement": "Is there a deterministic polynomial time algorithm that, for every list of $n$ natural numbers with $\\sum_{i=1}^n a_i<2^n-1$, outputs two different subsets $I,J\\subseteq\\{1,\\ldots,n\\}$ such that $\\sum_{i\\in I}a_i=\\sum_{j\\in J}a_j$?"
+        },
+        "dependencies": "Mathlib polynomial time stack machines, finite index sets, binary digits and finite sums.",
+        "domains": "Lists of natural numbers encoded in binary, with positions numbered from zero in Lean.",
+        "evidence": {
+          "audit_sha256": "4f30d8b1b7587a2ae157c08119cbb720589af4fc000ba0f7c98a69f3a116509b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "451a3d78f6ca3206c23cb37f72edb7e2b57fe820967b47706757ba8136aedff8"
+        },
+        "nonvacuity": "The list of two ones satisfies the strict bound and its two singletons have equal sums.",
+        "preparer": "site-publication-062b94fa2e9d73c3a76c349cdf246ea2aa333bca",
+        "reviewer": "site-review-9rzwr-Th45PlKmCuf3QZ-iITG3PLK4kATVmiQhJ8R5Q",
+        "source_sha256": "abe07c7b88c8b0435b965ab05d213a9dbdf9be9c5a95b67e1dfba034a5604a41",
+        "target_digest": "c8fa17d80a885008258e199bca28ba790024040b6562a20c26c78f31a7203131"
+      },
+      "source": {
+        "authors": [
+          "Emo Welzl"
+        ],
+        "locator": "Open Problem Garden, node 163, Problem, polynomial time search",
+        "path": "README.md",
+        "prior_credit": "Emo Welzl suggested the Equal Sums problem. Christos H. Papadimitriou published it for positive integers on page 529 of his 1994 paper and credited Welzl on page 531. Open Problem Garden uses natural numbers. An entry of zero gives an immediate pair.",
+        "revision": "062b94fa2e9d73c3a76c349cdf246ea2aa333bca",
+        "sha256": "abe07c7b88c8b0435b965ab05d213a9dbdf9be9c5a95b67e1dfba034a5604a41"
+      },
+      "state": "ready",
+      "target_digest": "c8fa17d80a885008258e199bca28ba790024040b6562a20c26c78f31a7203131"
     }
   }
 }

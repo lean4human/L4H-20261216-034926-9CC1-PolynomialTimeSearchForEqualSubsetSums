@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero does not satisfy the strict promise. At length one the list containing zero does.",
+      "clause": "domain",
+      "conclusion": "The solver output describes subsets of exactly these positions and uses no order on the weights.",
+      "definitions": "Fin n fixes the positions independently of their weights, so equal numbers still occupy distinct positions.",
+      "dependencies": "The dependent pair and Fin require no theorem about the existence of an efficient solver.",
+      "hypotheses": "The source's natural-number weights are retained. The total-sum promise is imposed only on correctness.",
+      "nonvacuity": "A length two list with entries one and one satisfies the promise and has distinct singleton witnesses.",
+      "quantifiers": "The machine must handle a dependent pair for each natural length with arbitrary natural numbers at those positions.",
+      "scope_and_credit": "The Garden uses natural numbers. The journal problem uses positive integers, with zero cases easy to detect and solve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-ones list of length two qualifies. A list of length two with total three is at equality and excluded.",
+      "clause": "bound",
+      "conclusion": "Only inputs meeting the strict threshold require a valid pair of masks, just as in the question.",
+      "definitions": "The sum over Fin n counts every position, and the power has base two and exponent equal to the number of positions.",
+      "dependencies": "The difference-free inequality uses elementary natural arithmetic and the fact that the power of two is positive.",
+      "hypotheses": "For natural total S, S plus one strictly below two to n is equivalent to S strictly below two to n minus one.",
+      "nonvacuity": "Already at length one the zero entry qualifies and produces a collision with the empty subset.",
+      "quantifiers": "The implication is tested for each list under the one outer choice of solver and running time polynomial.",
+      "scope_and_credit": "The exact Garden and journal bound is preserved, including strictness at the pigeonhole threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One empty set is legal. A zero-weight singleton can be paired with it and produces a valid collision.",
+      "clause": "pair",
+      "conclusion": "The two sets differ as sets and each is recoverable from its own component of the mask.",
+      "definitions": "Finset inequality compares membership of positions, independently of which numeric values repeat.",
+      "dependencies": "Deciding membership in finite index sets supplies each Boolean mask. No unproved combinatorial assumption is needed.",
+      "hypotheses": "A promised list is sufficient for correctness. The two sets need be distinct and may share positions.",
+      "nonvacuity": "With two entries both one, the two singleton subsets are distinct although their values coincide.",
+      "quantifiers": "For each valid output there exist two finsets of positions that realize its two Boolean masks.",
+      "scope_and_credit": "The word distinct in the Garden applies to index subsets. The source makes no disjointness or nonemptiness demand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set can have equal sum with a different subset only when each of that subset's weights is zero.",
+      "clause": "equality",
+      "conclusion": "The equality is between the exact two natural subsums specified by the witness pair.",
+      "definitions": "Each sum adds the natural value at every member position exactly once. An empty sum is zero.",
+      "dependencies": "Lean Finset sums over naturals capture the ordinary source arithmetic without encoding approximation.",
+      "hypotheses": "Weights are nonnegative and the correctness predicate assumes only the promise used for the whole input.",
+      "nonvacuity": "Equal one-valued singleton sets at different positions satisfy equality without making the sets identical.",
+      "quantifiers": "Two finite sums are evaluated at the sets decoded from the same returned output.",
+      "scope_and_credit": "The equality in the Garden is the search output check. The counting argument motivates it and does not construct the solver.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has an empty digit sequence and still emits a separator. The final separator and every internal separator remain distinguishable from digit symbols.",
+      "clause": "time",
+      "conclusion": "The existence of the machine realizes the same total solver function used in the mask correctness clause.",
+      "definitions": "Natural binary digits are serialized into a finite alphabet with one separator per entry. The TM2 time field is a polynomial in the encoded length.",
+      "dependencies": "The pinned Mathlib TM2 structure has a finite deterministic machine and a polynomial evaluated at encoded input length.",
+      "hypotheses": "Binary length is the complexity measure. The machine runs in polynomial time on all encodings and correctness is only imposed on promised lists.",
+      "nonvacuity": "Separated binary encodings have length at least n, so reading the input and emitting n paired mask cells takes polynomial space and time.",
+      "quantifiers": "One program and one polynomial must work for all encoded lists. Their parameters cannot depend on individual inputs.",
+      "scope_and_credit": "The Garden asks for polynomial-time search. A total time bound is compatible with checking the promise by binary addition and returning any output when it fails.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A truncated or overlong output cannot equal the zipped masks, since each input mask has length n.",
+      "clause": "output",
+      "conclusion": "The output in the correctness predicate identifies both sets of indices and determines a valid collision.",
+      "definitions": "Both length-n masks are constructed in index order and zipped, preserving each membership bit at its position.",
+      "dependencies": "List ofFn, decidable Finset membership, and zip provide a direct finite representation of the pair.",
+      "hypotheses": "The zipped mask is required for outputs on promised inputs. No witness condition applies outside the promise.",
+      "nonvacuity": "For entries one and one the first mask can select the first position and the second mask can select the second.",
+      "quantifiers": "Each promised input has one prescribed list of Boolean pairs returned by the single solver, which must realize valid subsets.",
+      "scope_and_credit": "Finding a pair in the source requires returning both subsets. The target supplies an explicit, linearly decodable encoding.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "451a3d78f6ca3206c23cb37f72edb7e2b57fe820967b47706757ba8136aedff8",
+  "repository": "lean4human/L4H-20261216-034926-9CC1-PolynomialTimeSearchForEqualSubsetSums",
+  "reviewer_operation": "site-review-9rzwr-Th45PlKmCuf3QZ-iITG3PLK4kATVmiQhJ8R5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete question follows the pigeonhole guarantee in the Garden's Problem box. The six source fragments cover a finite list of natural weights, the strict total bound, two distinct index subsets, exact equality of their sums, one polynomial-time solver, and the explicit output of both subsets. The frozen target encodes the same complete search task, with the promise on correctness and the polynomial on the length of a delimited binary input. A zero can be solved immediately, which preserves the journal's positive-integer formulation.",
+  "source_digest": "abe07c7b88c8b0435b965ab05d213a9dbdf9be9c5a95b67e1dfba034a5604a41",
+  "target_id": "proposition"
+}
